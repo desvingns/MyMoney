@@ -37,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import com.kshavrin.mymoney.core.designsystem.insets.SafeAreaInsets
 import com.kshavrin.mymoney.core.domain.csv.ImportCategoryStrategy
 import com.kshavrin.mymoney.core.domain.csv.ImportDataStrategy
 import com.kshavrin.mymoney.core.domain.csv.OrphanDecision
@@ -86,10 +87,12 @@ fun ImportWizardContent(
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     Scaffold(
+        contentWindowInsets = SafeAreaInsets.screen,
         topBar = {
             val postCommitStep =
                 state.step == ImportWizardStep.ConfigGate || state.step == ImportWizardStep.CategoryConfig
             TopAppBar(
+                windowInsets = SafeAreaInsets.topBar,
                 title = { Text(stringResource(R.string.import_wizard_title)) },
                 navigationIcon = {
                     if (postCommitStep) {

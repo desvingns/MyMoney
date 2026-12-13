@@ -81,6 +81,7 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.api.services.drive.DriveScopes
 import com.kshavrin.mymoney.core.common.exception.reportToSentry
 import com.kshavrin.mymoney.core.datastore.CloudProvider
+import com.kshavrin.mymoney.core.designsystem.insets.SafeAreaInsets
 import com.kshavrin.mymoney.core.domain.model.BackupFile
 import com.kshavrin.mymoney.core.domain.model.EntitlementState
 import com.kshavrin.mymoney.core.domain.model.EntitlementWarning
@@ -453,9 +454,11 @@ fun CloudSyncContent(
     }
     SharedDialogHost(state = state, onEvent = onEvent)
     Scaffold(
+        contentWindowInsets = SafeAreaInsets.screen,
         modifier = modifier,
         topBar = {
             TopAppBar(
+                windowInsets = SafeAreaInsets.topBar,
                 title = { Text(stringResource(R.string.sync_title)) },
                 navigationIcon = {
                     IconButton(onClick = { onEvent(CloudSyncEvent.BackClicked) }) {

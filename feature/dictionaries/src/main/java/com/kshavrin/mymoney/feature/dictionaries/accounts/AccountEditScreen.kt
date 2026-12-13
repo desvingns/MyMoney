@@ -42,6 +42,7 @@ import com.kshavrin.mymoney.core.designsystem.form.FormBottomBar
 import com.kshavrin.mymoney.core.designsystem.icon.NeonAccountIcon
 import com.kshavrin.mymoney.core.designsystem.icon.NeonCategoryIconDefaults
 import com.kshavrin.mymoney.core.designsystem.icon.accountIcon
+import com.kshavrin.mymoney.core.designsystem.insets.SafeAreaInsets
 import com.kshavrin.mymoney.core.domain.model.AccountType
 import com.kshavrin.mymoney.feature.dictionaries.R
 import com.kshavrin.mymoney.feature.dictionaries.common.ACCOUNT_ICON_KEYS
@@ -75,8 +76,10 @@ fun AccountEditContent(
     var currencyMenuOpen by remember { mutableStateOf(false) }
 
     Scaffold(
+        contentWindowInsets = SafeAreaInsets.screen,
         topBar = {
             TopAppBar(
+                windowInsets = SafeAreaInsets.topBar,
                 title = {
                     Text(
                         stringResource(

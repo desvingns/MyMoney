@@ -38,6 +38,7 @@ import com.kshavrin.mymoney.core.designsystem.form.FormBottomBar
 import com.kshavrin.mymoney.core.designsystem.icon.NeonCategoryIcon
 import com.kshavrin.mymoney.core.designsystem.icon.NeonCategoryIconDefaults
 import com.kshavrin.mymoney.core.designsystem.icon.categoryIcon
+import com.kshavrin.mymoney.core.designsystem.insets.SafeAreaInsets
 import com.kshavrin.mymoney.core.domain.model.CategoryKind
 import com.kshavrin.mymoney.feature.dictionaries.R
 import com.kshavrin.mymoney.feature.dictionaries.common.BlockedDeleteDialog
@@ -94,8 +95,10 @@ fun CategoryEditContent(
     var iconPickerVisible by remember { mutableStateOf(false) }
 
     Scaffold(
+        contentWindowInsets = SafeAreaInsets.screen,
         topBar = {
             TopAppBar(
+                windowInsets = SafeAreaInsets.topBar,
                 title = {
                     Text(
                         stringResource(

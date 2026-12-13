@@ -29,6 +29,7 @@ import com.kshavrin.mymoney.core.designsystem.form.TransactionFormCategory
 import com.kshavrin.mymoney.core.designsystem.form.TransactionFormContent
 import com.kshavrin.mymoney.core.designsystem.form.TransactionFormEvent
 import com.kshavrin.mymoney.core.designsystem.form.TransactionFormState
+import com.kshavrin.mymoney.core.designsystem.insets.SafeAreaInsets
 import com.kshavrin.mymoney.core.designsystem.keypad.KeypadEvent
 import com.kshavrin.mymoney.core.domain.model.Category
 import com.kshavrin.mymoney.core.ui.feedback.LocalHapticPlayer
@@ -106,9 +107,11 @@ fun AddExpenseScreen(
     }
 
     Scaffold(
+        contentWindowInsets = SafeAreaInsets.screen,
         modifier = modifier,
         topBar = {
             TopAppBar(
+                windowInsets = SafeAreaInsets.topBar,
                 title = { Text(stringResource(R.string.new_expense_title)) },
                 navigationIcon = {
                     IconButton(onClick = { onEvent(AddExpenseEvent.BackClicked) }) {

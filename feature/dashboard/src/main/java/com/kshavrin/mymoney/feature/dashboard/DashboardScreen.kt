@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
@@ -55,6 +55,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.kshavrin.mymoney.core.common.money.MoneyFormatter
 import com.kshavrin.mymoney.core.designsystem.confetti.Confetti
+import com.kshavrin.mymoney.core.designsystem.insets.SafeAreaInsets
 import com.kshavrin.mymoney.core.designsystem.spotlight.SpotlightCutout
 import com.kshavrin.mymoney.core.designsystem.spotlight.SpotlightOverlay
 import com.kshavrin.mymoney.core.designsystem.spotlight.SpotlightShape
@@ -221,6 +222,7 @@ fun DashboardContent(
 
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
+            contentWindowInsets = SafeAreaInsets.screen,
             containerColor = MaterialTheme.colorScheme.dashboardNeonBackground,
             topBar = {
                 DashboardTopBar(
@@ -673,7 +675,7 @@ private fun DashboardTopBar(
             Modifier
                 .fillMaxWidth()
                 .background(MaterialTheme.colorScheme.dashboardNeonBackground)
-                .statusBarsPadding()
+                .windowInsetsPadding(SafeAreaInsets.topBar)
                 .heightIn(min = Spacing.dashboardTopBarMinHeight),
         verticalAlignment = Alignment.CenterVertically,
     ) {

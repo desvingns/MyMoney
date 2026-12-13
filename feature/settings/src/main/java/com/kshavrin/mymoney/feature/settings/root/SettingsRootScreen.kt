@@ -37,6 +37,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.android.gms.oss.licenses.OssLicensesMenuActivity
+import com.kshavrin.mymoney.core.designsystem.insets.SafeAreaInsets
 import com.kshavrin.mymoney.core.ui.flow.CollectActions
 import com.kshavrin.mymoney.core.ui.restart.EXTRA_RESET_HAD_FAILURES
 import com.kshavrin.mymoney.core.ui.theme.Spacing
@@ -100,8 +101,10 @@ fun SettingsRootContent(
     onOpenBiometricLock: () -> Unit = {},
 ) {
     Scaffold(
+        contentWindowInsets = SafeAreaInsets.screen,
         topBar = {
             TopAppBar(
+                windowInsets = SafeAreaInsets.topBar,
                 title = { Text(stringResource(R.string.settings_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {

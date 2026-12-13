@@ -52,6 +52,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.kshavrin.mymoney.core.designsystem.insets.SafeAreaInsets
 import com.kshavrin.mymoney.core.ui.theme.Spacing
 import com.kshavrin.mymoney.core.ui.window.LocalSecureWindowController
 import com.kshavrin.mymoney.core.ui.window.SecureWindowSource
@@ -119,8 +120,10 @@ fun BiometricSetupContent(
     onOpenSystemSettings: () -> Unit = {},
 ) {
     Scaffold(
+        contentWindowInsets = SafeAreaInsets.screen,
         topBar = {
             TopAppBar(
+                windowInsets = SafeAreaInsets.topBar,
                 title = { Text(stringResource(R.string.biometric_section_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {

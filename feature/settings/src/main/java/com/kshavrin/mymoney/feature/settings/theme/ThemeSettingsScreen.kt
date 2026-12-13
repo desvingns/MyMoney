@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.kshavrin.mymoney.core.designsystem.insets.SafeAreaInsets
 import com.kshavrin.mymoney.core.ui.theme.DarkColors
 import com.kshavrin.mymoney.core.ui.theme.LightColors
 import com.kshavrin.mymoney.core.ui.theme.Spacing
@@ -58,8 +59,10 @@ fun ThemeSettingsContent(
     onBack: () -> Unit,
 ) {
     Scaffold(
+        contentWindowInsets = SafeAreaInsets.screen,
         topBar = {
             TopAppBar(
+                windowInsets = SafeAreaInsets.topBar,
                 title = { Text(stringResource(R.string.settings_theme)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {

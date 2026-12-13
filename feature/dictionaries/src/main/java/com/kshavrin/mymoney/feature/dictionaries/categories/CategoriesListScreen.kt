@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.kshavrin.mymoney.core.designsystem.icon.NeonCategoryIcon
 import com.kshavrin.mymoney.core.designsystem.icon.NeonCategoryIconDefaults
+import com.kshavrin.mymoney.core.designsystem.insets.SafeAreaInsets
 import com.kshavrin.mymoney.core.domain.model.Category
 import com.kshavrin.mymoney.core.domain.model.CategoryKind
 import com.kshavrin.mymoney.feature.dictionaries.R
@@ -81,8 +82,10 @@ fun CategoriesListContent(
     onEvent: (CategoriesListEvent) -> Unit,
 ) {
     Scaffold(
+        contentWindowInsets = SafeAreaInsets.screen,
         topBar = {
             TopAppBar(
+                windowInsets = SafeAreaInsets.topBar,
                 title = { Text(stringResource(R.string.dictionaries_categories_title)) },
                 navigationIcon = {
                     IconButton(onClick = { onEvent(CategoriesListEvent.BackClicked) }) {

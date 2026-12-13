@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.kshavrin.mymoney.core.designsystem.insets.SafeAreaInsets
 import com.kshavrin.mymoney.core.domain.model.Currency
 import com.kshavrin.mymoney.feature.dictionaries.R
 
@@ -63,8 +64,10 @@ fun CurrenciesListContent(
     onEvent: (CurrenciesListEvent) -> Unit,
 ) {
     Scaffold(
+        contentWindowInsets = SafeAreaInsets.screen,
         topBar = {
             TopAppBar(
+                windowInsets = SafeAreaInsets.topBar,
                 title = { Text(stringResource(R.string.dictionaries_currencies_title)) },
                 navigationIcon = {
                     IconButton(onClick = { onEvent(CurrenciesListEvent.BackClicked) }) {

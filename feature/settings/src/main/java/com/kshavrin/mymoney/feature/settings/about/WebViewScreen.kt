@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
+import com.kshavrin.mymoney.core.designsystem.insets.SafeAreaInsets
 import com.kshavrin.mymoney.feature.settings.R
 
 internal fun assetSuffix(): String {
@@ -31,8 +32,10 @@ internal fun AssetWebViewScreen(
     onBack: () -> Unit,
 ) {
     Scaffold(
+        contentWindowInsets = SafeAreaInsets.screen,
         topBar = {
             TopAppBar(
+                windowInsets = SafeAreaInsets.topBar,
                 title = { Text(title) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {

@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import com.kshavrin.mymoney.core.designsystem.R
+import com.kshavrin.mymoney.core.designsystem.insets.SafeAreaInsets
 import com.kshavrin.mymoney.core.ui.theme.Spacing
 import com.kshavrin.mymoney.core.ui.theme.dashboardHeroGradientEnd
 import com.kshavrin.mymoney.core.ui.theme.dashboardHeroGradientStart
@@ -52,7 +53,7 @@ fun MoneyHeroAppBar(
                                 MaterialTheme.colorScheme.dashboardHeroGradientEnd,
                             ),
                     ),
-                ).statusBarsPadding()
+                ).windowInsetsPadding(SafeAreaInsets.topBar)
                 .height(Spacing.heroAppBarHeight)
                 .padding(horizontal = Spacing.s),
         verticalAlignment = Alignment.CenterVertically,

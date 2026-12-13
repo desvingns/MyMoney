@@ -33,6 +33,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.kshavrin.mymoney.core.designsystem.form.FormBottomBar
+import com.kshavrin.mymoney.core.designsystem.insets.SafeAreaInsets
 import com.kshavrin.mymoney.core.ui.theme.Spacing
 import com.kshavrin.mymoney.feature.transaction.R
 
@@ -78,9 +79,11 @@ fun CurrencyRateScreen(
     }
 
     Scaffold(
+        contentWindowInsets = SafeAreaInsets.screen,
         modifier = modifier,
         topBar = {
             TopAppBar(
+                windowInsets = SafeAreaInsets.topBar,
                 title = { Text(stringResource(R.string.currency_rate_title)) },
                 navigationIcon = {
                     IconButton(onClick = { onEvent(CurrencyRateEvent.BackClicked) }) {

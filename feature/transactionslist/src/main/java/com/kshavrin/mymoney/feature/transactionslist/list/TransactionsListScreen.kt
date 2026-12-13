@@ -46,6 +46,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.kshavrin.mymoney.core.common.money.MoneyFormatter
 import com.kshavrin.mymoney.core.designsystem.icon.NeonCategoryIcon
 import com.kshavrin.mymoney.core.designsystem.icon.NeonCategoryIconDefaults
+import com.kshavrin.mymoney.core.designsystem.insets.SafeAreaInsets
 import com.kshavrin.mymoney.core.domain.model.Currency
 import com.kshavrin.mymoney.core.domain.model.Money
 import com.kshavrin.mymoney.core.domain.model.SummaryRecord
@@ -100,9 +101,11 @@ fun TransactionsListContent(
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
+        contentWindowInsets = SafeAreaInsets.screen,
         modifier = modifier,
         topBar = {
             TopAppBar(
+                windowInsets = SafeAreaInsets.topBar,
                 title = { Text(stringResource(R.string.transactions_list_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {

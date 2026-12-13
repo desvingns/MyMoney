@@ -65,6 +65,7 @@ import com.kshavrin.mymoney.core.designsystem.amountfield.AmountFieldState
 import com.kshavrin.mymoney.core.designsystem.dialog.RateConfirmDialog
 import com.kshavrin.mymoney.core.designsystem.form.DateHeader
 import com.kshavrin.mymoney.core.designsystem.icon.accountIcon
+import com.kshavrin.mymoney.core.designsystem.insets.SafeAreaInsets
 import com.kshavrin.mymoney.core.designsystem.keypad.Keypad
 import com.kshavrin.mymoney.core.designsystem.keypad.KeypadEvent
 import com.kshavrin.mymoney.core.domain.model.Account
@@ -152,9 +153,11 @@ fun TransferScreen(
     }
 
     Scaffold(
+        contentWindowInsets = SafeAreaInsets.screen,
         modifier = modifier,
         topBar = {
             TopAppBar(
+                windowInsets = SafeAreaInsets.topBar,
                 title = { Text(stringResource(R.string.new_transfer_title)) },
                 navigationIcon = {
                     IconButton(onClick = { onEvent(TransferEvent.BackClicked) }) {

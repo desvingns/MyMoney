@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
+import com.kshavrin.mymoney.core.designsystem.insets.SafeAreaInsets
 import com.kshavrin.mymoney.core.ui.theme.LocalMotion
 import com.kshavrin.mymoney.core.ui.theme.dashboardDrawerPanelContainer
 import com.kshavrin.mymoney.core.ui.theme.dashboardDrawerPanelContent
@@ -99,7 +100,7 @@ fun DashboardDrawerOverlay(
                     Modifier
                         .fillMaxWidth(widthFraction)
                         .fillMaxHeight()
-                        .statusBarsPadding(),
+                        .windowInsetsPadding(SafeAreaInsets.drawer(atStart = side == DrawerSide.Left)),
                 color = MaterialTheme.colorScheme.dashboardDrawerPanelContainer,
                 contentColor = MaterialTheme.colorScheme.dashboardDrawerPanelContent,
             ) {
